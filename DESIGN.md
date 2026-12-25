@@ -138,9 +138,17 @@
 
 ## Slop audit
 
-- Date: 2026-12-22 | Result: pass after fixes
-- Notes: avoided Inter/indigo/rounded-card template; numbered cadence markers and earned gold frames define the structure. Verified full state matrices, keyboard operators, reduced motion, responsive overflow, and AA contrast. Real photos/video and the WhatsApp number remain explicit typed placeholders.
+- Date: 2026-12-23 | Result: pass after fixes
+- Notes: artifact = recruitment landing page; positioning = warm Salesiano band community in Mérida, Venezuela; adjectives = ceremonial, close, patient, bright. Aesthetic = numbered cadence + earned 1px gold frame; display Fraunces + body Manrope; exact supplied navy/gold/wine over dark and off-white grounds. Signature move: cadence markers 01–07 with gold frame reserved for active/selected states. Sección 3 (Filosofía) = 2-column layout (`1fr / 1.15fr`, `align-items: stretch`, 32px gap) where the pillar carousel card fills the same height as the "Recuerdos del pilar" photo panel; flanking 44x44 arrows stay vertically centered, hint anchored to the card base with `margin-top: auto`, 3px pillar top bar, 12–13% tint on hover/tap and always-visible example text; 3 fotos por pilar sin videos, synced to the active pillar with animated fade/zoom entrance (respeta reduced motion) y fallback por extensión vía `MediaPlaceholder`. Stacks with `height: auto` below 900px. Sección 4 (Alto Mando) = tarjeta sin cabecera superior; retrato alineado al mismo `top` y `aspect-ratio: 3/4` que DG/DM/DA (`align-items: stretch`), flechas circulares de 30px sobre el retrato (`top: 50%`, `rgba(13,16,23,0.72)`, borde dorado) y cargo específico, nombre/contador y descripción en la parte inferior con la misma estructura que las demás tarjetas. Verified full state matrices, keyboard operators, reduced motion, responsive overflow, and AA contrast. Fotos reales ya integradas: `DG.jpeg`, `DM.jpeg`, `DA.jpeg` y `fase-formacion.jpeg`; el resto de fotos/video y el número de WhatsApp siguen como placeholders tipados, con preferencia automática por `.jpeg/.jpg/.png/.webp` si se depositan con el mismo nombre base.
 
 ## Changelog
 
 - 2026-12-22: initial system from the M.A.B.S. Mérida master plan and exact supplied palette.
+- 2026-12-23: Filosofía Salesiana converted into a single left-column HTML card carousel with centered side arrows and synchronized media, keeping right columns empty.
+- 2026-12-23: Filosofía Salesiana reorganized into a 2-column desktop grid (pillar carousel left, media panel right), stacking below 900px; pillar text always visible; safe per-video fallback.
+- 2026-12-23: Filosofía equal-column height via `align-items: stretch`, `height: 100%` flex-column card, base hint pinned with `margin-top: auto`, restored base card surface rules, and `height: auto` on mobile.
+- 2026-12-23: Alto Mando card header removed; portrait aligned with DG/DM/DA, 30px overlay arrows inside the portrait, member role/name/counter and description placed below.
+- 2026-12-23: Retratos reales de Director General, Director Musical y Directora Artística (`DG.jpeg`, `DM.jpeg`, `DA.jpeg`); eliminados los 3 SVG placeholder anteriores.
+- 2026-12-23: Nombres bajo el cargo de cada director (`Miguel Zambrano`, `Juan Rangel`, `Ines Zambrano`), en el mismo slot que el nombre del Alto Mando para alinear las 4 tarjetas.
+- 2026-12-24: Resolución automática de fotos reales `.jpeg/.jpg/.png/.webp` en `public/assets` (manifiesto virtual de Vite + fallback por extensión en `MediaPlaceholder`); integrada `fase-formacion.jpeg` en Escuela de Formación y Filosofía.
+- 2026-12-24: Carrusel de los 3 pilares convertido a solo fotos (3 por pilar, sin videos), con animación fade + zoom sutil al cambiar de imagen/pilar y `prefers-reduced-motion` respetado.

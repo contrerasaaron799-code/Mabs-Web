@@ -1,0 +1,145 @@
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { ALTO_MANDO_MEMBERS, LEADERS } from '../data/content';
+import { ArrowLeftIcon, ArrowRightIcon } from './Icons';
+import { MediaPlaceholder } from './MediaPlaceholder';
+import { SectionHead } from './SectionHead';
+
+export function LeadershipSection() {
+  const [active, setActive] = useState(0);
+  const [altoMando, setAltoMando] = useState(0);
+  const cardRefs = useRef<Array<HTMLElement | null>>([]);
+  const hasInteracted = useRef(false);
+
+  const goTo = (index: number) => {
+    const next = (index + LEADERS.length) % LEADERS.length;
+    hasInteracted.current = true;
+    setActive(next);
+  };
+
+  useEffect(() => {
+    if (!hasInteracted.current) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cardRefs.current[active]?.scrollIntoView({
+      behavior: reduceMotion ? 'auto' : 'smooth',
+      inline: 'center',
+      block: 'nearest',
+    });
+  }, [active]);
+
+  const onChipKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      goTo(active + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  };
+
+  const goAltoMando = (dir: -1 | 1) =>
+    setAltoMando((i) => (i + dir + ALTO_MANDO_MEMBERS.length) % ALTO_MANDO_MEMBERS.length);
+  const member = ALTO_MANDO_MEMBERS[altoMando];
+
+  return (
+    <section id="liderazgo" className="section section-light" aria-labelledby="liderazgo-title">
+      <div className="container">
+        <SectionHead
+          index="04"
+          kicker="Quienes caminan contigo"
+          title="Conoce a quienes te van a guiar"
+          id="liderazgo-title"
+          intro="Un equipo que empezó sin experiencia y hoy sostiene la formación, la música y la puesta en escena de la banda."
+        />
+
+        <div className="leader-toolbar">
+          <div className="leader-chips" role="group" aria-label="Seleccionar cargo">
+            {LEADERS.map((leader, index) => (
+              <button
+                key={leader.id}
+                className="leader-chip"
+                type="button"
+                aria-pressed={active === index}
+                onClick={() => goTo(index)}
+                onKeyDown={onChipKeyDown}
+              >
+                {leader.role}
+              </button>
+            ))}
+          </div>
+          <div className="leader-arrows">
+            <button className="icon-btn" type="button" aria-label="Líder anterior" onClick={() => goTo(active - 1)}>
+              <ArrowLeftIcon />
+            </button>
+            <button className="icon-btn" type="button" aria-label="Líder siguiente" onClick={() => goTo(active + 1)}>
+              <ArrowRightIcon />
+            </button>
+          </div>
+        </div>
+
+        <div className="leader-rail" aria-label="Carrusel de liderazgo">
+          {LEADERS.map((leader, index) => {
+            const isAltoMando = leader.id === 'am';
+            return (
+              <article
+                key={leader.id}
+                ref={(node) => {
+                  cardRefs.current[index] = node;
+                }}
+                className="leader-card"
+                data-active={active === index}
+                aria-current={active === index ? 'true' : undefined}
+              >
+                {isAltoMando ? (
+                  <div className="alto-mando__frame" role="group" aria-roledescription="carrusel" aria-label="Integrantes del Alto Mando">
+                    <MediaPlaceholder
+                      className="leader-card__portrait"
+                      kind="portrait"
+                      src={member.image}
+                      alt={member.alt}
+                    />
+                    <button
+                      className="alto-mando__arrow alto-mando__arrow--prev"
+                      type="button"
+                      aria-label="Integrante anterior del Alto Mando"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        goAltoMando(-1);
+                      }}
+                    >
+                      <ArrowLeftIcon width={14} height={14} />
+                    </button>
+                    <button
+                      className="alto-mando__arrow alto-mando__arrow--next"
+                      type="button"
+                      aria-label="Integrante siguiente del Alto Mando"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        goAltoMando(1);
+                      }}
+                    >
+                      <ArrowRightIcon width={14} height={14} />
+                    </button>
+                  </div>
+                ) : (
+                  <MediaPlaceholder
+                    className="leader-card__portrait"
+                    kind="portrait"
+                    src={leader.image}
+                    alt={leader.alt}
+                  />
+                )}
+                <h3 className="leader-card__role">{isAltoMando ? member.role : leader.role}</h3>
+                {isAltoMando ? (
+                  <p className="alto-mando__meta">
+                    <span className="alto-mando__name">{member.name}</span>
+                    <span className="alto-mando__count">{altoMando + 1} / {ALTO_MANDO_MEMBERS.length}</span>
+                  </p>
+                ) : (
+                  leader.name && <p className="leader-card__name">{leader.name}</p>
+                )}
+                <p className="leader-card__phrase">{leader.phrase}</p>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

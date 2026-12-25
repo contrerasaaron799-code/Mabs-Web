@@ -1,0 +1,69 @@
+:root {
+  /* Base palette from the M.A.B.S. Mérida master plan */
+  --bg-dark: #0D1017;
+  --bg-light: #F8F6F2;
+  --surface-light: #FFFFFF;
+  --surface-dark: #161B26;
+  --brand-navy: #0F2557;
+  --brand-gold: #D4A843;
+  --accent-wine: #6E1D34;
+  --text-light-primary: #111827;
+  --text-light-secondary: #4B5563;
+  --text-dark-primary: #F8F6F2;
+  --text-dark-secondary: #CBD5E1;
+
+  /* Derived surfaces and borders */
+  --border-dark: color-mix(in srgb, var(--text-dark-primary) 14%, transparent);
+  --border-dark-strong: color-mix(in srgb, var(--text-dark-primary) 26%, transparent);
+  --border-light: color-mix(in srgb, var(--brand-navy) 14%, transparent);
+  --border-light-strong: color-mix(in srgb, var(--brand-navy) 28%, transparent);
+  --gold-hairline: color-mix(in srgb, var(--brand-gold) 40%, transparent);
+  --gold-glow: 0 0 0 1px var(--brand-gold), 0 0 36px color-mix(in srgb, var(--brand-gold) 24%, transparent);
+  --gold-glow-strong: 0 0 0 2px var(--brand-gold), 0 0 48px color-mix(in srgb, var(--brand-gold) 34%, transparent);
+  --gold-scrim: linear-gradient(180deg, color-mix(in srgb, var(--bg-dark) 62%, transparent) 0%, color-mix(in srgb, var(--bg-dark) 88%, transparent) 60%, var(--bg-dark) 100%);
+  --tint-navy: color-mix(in srgb, var(--brand-navy) 12%, var(--surface-light));
+  --tint-gold: color-mix(in srgb, var(--brand-gold) 13%, var(--surface-light));
+  --tint-wine: color-mix(in srgb, var(--accent-wine) 12%, var(--surface-light));
+  --whatsapp-green: #25D366;
+  --whatsapp-green-hover: #1EBE5B;
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope', 'Trebuchet MS', sans-serif;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.563rem;
+  --step-3: 1.953rem;
+  --step-4: 2.441rem;
+  --step-5: 3.052rem;
+  --step-6: 3.815rem;
+  --step-display: clamp(3rem, 7vw, 6.25rem);
+
+  /* Spacing base 4px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Two radii only */
+  --radius-card: 4px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --dur-fast: 160ms;
+  --dur-normal: 240ms;
+  --dur-slow: 400ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Layout */
+  --container: 1240px;
+  --header-h: 76px;
+}

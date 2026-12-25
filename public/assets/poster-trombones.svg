@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Trombones">
+<title>Trombones</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D1017"/><stop offset="1" stop-color="#0F2557"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#g)"/>
+<circle cx="400" cy="420" r="220" fill="none" stroke="#D4A843" stroke-opacity="0.35" stroke-width="2"/>
+<circle cx="400" cy="420" r="150" fill="#D4A843" fill-opacity="0.10" stroke="#D4A843" stroke-opacity="0.5"/>
+<polygon points="370,360 470,420 370,480" fill="#D4A843"/>
+<text x="400" y="760" text-anchor="middle" fill="#F8F6F2" font-family="Georgia,serif" font-size="56" font-weight="700">Trombones</text>
+<text x="400" y="805" text-anchor="middle" fill="#D4A843" font-family="Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="3">VIENTOS METAL</text>
+<rect x="0" y="930" width="800" height="70" fill="#0D1017" fill-opacity="0.82"/>
+<rect x="28" y="952" width="8" height="26" fill="#D4A843"/>
+<text x="52" y="972" fill="#F8F6F2" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">VIDEO DE INSTRUMENTO · PLACEHOLDER</text>
+</svg>

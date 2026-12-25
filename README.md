@@ -59,10 +59,22 @@ src/styles/
    - `hero-desfile.svg` o asignar `BRAND.heroVideoSrc` a un `.mp4` real.
    - `musicos-ensayo.svg`, `uniforme-*.svg`, `color-guards.svg`, `fase-*.svg`,
      `retrato-*.svg` y `reel-*.svg`.
+   - **Fotos `.jpeg` / `.jpg` / `.png` / `.webp`:** basta con colocar el archivo en
+     `public/assets/` con el **mismo nombre base** que el placeholder (por ejemplo
+     `retrato-director-general.jpeg` junto a `retrato-director-general.svg`); el sitio
+     prefiere automáticamente la foto real. Si el nombre es distinto (como
+     `DG.jpeg`, `DM.jpeg`, `DA.jpeg` o `fase-formacion.jpeg`), la ruta se indica en
+     `src/data/content.ts`. Al agregar/quitar archivos, Vite recarga el sitio solo.
+   - **Carrusel de los 3 pilares (Razón / Religión / Amor):** solo fotos, 3 por pilar,
+     con entrada animada (fade + zoom sutil). Para reemplazarlas, deposita
+     `media-razon.jpeg`, `media-religion.jpeg`, `media-amor.jpeg`, etc. en
+     `public/assets/` o edita `PHILOSOPHY_MEDIA` en `src/data/content.ts`.
+     Ya no se usan `razon.mp4`, `religion.mp4` ni `amor.mp4`.
 3. Actualizar `SOCIAL_LINKS` en `src/data/content.ts` con las URLs oficiales.
 
-Los componentes `MediaPlaceholder` mantienen la proporción y muestran un aviso tipado si un
-archivo falla, sin romper el layout.
+Los componentes `MediaPlaceholder` mantienen la proporción, prueban extensiones alternativas
+(`.jpeg`, `.jpg`, `.png`, `.webp`, `.svg`) si un archivo falla y muestran un aviso tipado al
+agotarlas, sin romper el layout.
 
 ## Verificación de estados interactivos
 
