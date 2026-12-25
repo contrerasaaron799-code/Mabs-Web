@@ -1785,6 +1785,11 @@
   color: var(--text-dark-secondary);
 }
 
+/* Mobile-only schedule strip placed after the closing section */
+.mobile-schedules {
+  display: none;
+}
+
 /* ============================================================
    RESPONSIVE
    ============================================================ */
@@ -1822,6 +1827,186 @@
   .modal { grid-template-columns: 1fr; }
   .modal__media { max-height: 45svh; margin-inline: auto; }
   .leader-card { flex-basis: calc((100% - var(--space-6)) / 2); }
+}
+
+/* Typography scale for mobile: compact, balanced, desktop untouched */
+@media (max-width: 768px) {
+  /* Header */
+  .brand__name {
+    font-size: 1.0625rem;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+
+  .brand__text {
+    min-width: 0;
+  }
+
+  .brand__sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-mobile a {
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+  }
+
+  /* Hero */
+  .hero__crest-frame,
+  .hero__meta {
+    display: none;
+  }
+
+  .hero__eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+  }
+
+  .hero__title {
+    font-size: clamp(1.9rem, 7.5vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .hero__lead {
+    font-size: 0.975rem;
+    line-height: 1.55;
+  }
+
+  .hero__meta {
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    line-height: 1.45;
+  }
+
+  /* Section heads (h2) */
+  .section-index {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    line-height: 1.3;
+  }
+
+  .section-kicker {
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    line-height: 1.3;
+  }
+
+  .section-title {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .section-intro {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  /* Subheadings (h3) */
+  .phase-title,
+  .philosophy-card__title,
+  .closing-title,
+  .role-card__name,
+  .modal__title,
+  .music-subsection__name,
+  .pillar-carousel__title,
+  .instrument-card__name {
+    font-size: clamp(1.15rem, 4.5vw, 1.3rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .role-card[data-span='uniform'] .role-card__name {
+    font-size: 1.15rem;
+  }
+
+  .leader-card__role {
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+  }
+
+  .leader-card__name,
+  .alto-mando__name {
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  /* Body copy */
+  .role-card__desc,
+  .role-card__details,
+  .music-subsection__desc,
+  .phase-copy,
+  .phase-list li,
+  .philosophy-card__example,
+  .pillar-carousel__caption,
+  .leader-card__phrase,
+  .modal__text,
+  .closing-sub,
+  .checklist__text,
+  .ready-message,
+  .message-preview,
+  .footer-list {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .philosophy-card__quote {
+    font-size: 1.1rem;
+    line-height: 1.35;
+  }
+
+  .ready-message[data-complete='true'] {
+    font-size: 1.15rem;
+    line-height: 1.25;
+  }
+
+  /* Compact labels */
+  .role-card__label,
+  .role-card__state,
+  .philosophy-card__index,
+  .philosophy-card__hint,
+  .closing-action__label,
+  .footer-heading,
+  .stories-status,
+  .stories-status button,
+  .footer-bottom,
+  .hero__scroll,
+  .media-tag,
+  .media__fallback span {
+    letter-spacing: 0.1em;
+    line-height: 1.35;
+  }
+
+  /* Schedules moved to the bottom on mobile */
+  .mobile-schedules {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 480px;
+    margin-inline: auto;
+    padding: var(--space-6) var(--space-4) var(--space-8);
+    background: var(--bg-dark);
+    border-top: 1px solid var(--brand-gold);
+    color: var(--bg-light);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1.45;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .mobile-schedules strong {
+    color: var(--brand-gold);
+  }
 }
 
 @media (max-width: 600px) {

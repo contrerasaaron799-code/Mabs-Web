@@ -25,6 +25,14 @@ export default function App() {
         <SocialProofSection />
         <ClosingSection />
       </main>
+      <div className="mobile-schedules" aria-label="Horarios de la banda">
+        <span>
+          <strong>Escuela:</strong> Miércoles 2:00 – 4:00 PM
+        </span>
+        <span>
+          <strong>Banda Show:</strong> Jueves a Sábado 2:00 – 5:00 PM
+        </span>
+      </div>
       <Footer />
     </BandProvider>
   );
