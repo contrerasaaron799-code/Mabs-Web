@@ -315,6 +315,13 @@
   50% { transform: translateY(5px); opacity: 1; }
 }
 
+/* Gold divider between Hero and "Elige tu Rol" */
+.hero-divider {
+  margin-block: var(--space-6);
+  border: 0;
+  border-top: 1px solid var(--brand-gold);
+}
+
 /* ============================================================
    02 ELIGE TU ROL
    ============================================================ */
@@ -1816,6 +1823,8 @@
   }
 
   .hero__title { max-width: 18ch; }
+
+  .hero-divider { margin-block: var(--space-4); }
 
   .phase-panel { grid-template-columns: 1fr; }
   .philosophy-grid { grid-template-columns: 1fr; }

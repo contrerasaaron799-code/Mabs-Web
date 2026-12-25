@@ -18,6 +18,7 @@ export default function App() {
       <Header />
       <main id="contenido">
         <Hero />
+        <hr className="container hero-divider" aria-hidden="true" />
         <RolesSection />
         <PhasesSection />
         <PhilosophySection />
