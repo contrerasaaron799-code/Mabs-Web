@@ -1,8 +1,7 @@
 export type RoleId =
   | 'musicos'
-  | 'manos-libres'
   | 'batuteras'
-  | 'pomponeras'
+  | 'cuerpo-de-baile'
   | 'madrinas'
   | 'color-guards';
 
@@ -89,6 +88,7 @@ export interface AltoMandoMember {
   id: string;
   role: string;
   name: string;
+  phrase?: string;
   image: string;
   alt: string;
 }
@@ -169,21 +169,6 @@ export const ROLES: Role[] = [
     alt: 'Placeholder visual de Color Guards con banderas y detalles en oro',
   },
   {
-    id: 'manos-libres',
-    name: 'Manos Libres',
-    group: 'uniform',
-    span: 'uniform',
-    label: 'Uniforme · Insignia',
-    short: 'Banderas de mano y manejo de insignia al ritmo de la banda.',
-    details: [
-      'Coordinación de brazos, postura y marcas de desfile.',
-      'Referencia visual de uniforme incluida en la ficha.',
-      'Ningún experiencia previa requerida.',
-    ],
-    image: asset('uniforme-manos-libres.svg'),
-    alt: 'Placeholder de referencia de uniforme de Manos Libres',
-  },
-  {
     id: 'batuteras',
     name: 'Batuteras',
     group: 'uniform',
@@ -199,19 +184,19 @@ export const ROLES: Role[] = [
     alt: 'Placeholder de referencia de uniforme de Batuteras',
   },
   {
-    id: 'pomponeras',
-    name: 'Pomponeras',
+    id: 'cuerpo-de-baile',
+    name: 'Cuerpo de Baile',
     group: 'uniform',
     span: 'uniform',
-    label: 'Uniforme · Ritmo',
-    short: 'Energía, color y coreografía que enciende el desfile.',
+    label: 'Uniforme · Compañía',
+    short: 'Una compañía grande dividida en dos grupos: uno trabaja manos libres e insignia con precisión, y otro sale en presentaciones con pompones llenando la cancha de energía.',
     details: [
-      'Rutinas de pompones por secciones y transiciones.',
-      'Énfasis en ritmo, expresión y presencia escénica.',
-      'Apto para quien nunca ha bailado en una banda.',
+      'Grupo de manos libres: banderas de mano, manejo de insignia y marcas al ritmo de la banda.',
+      'Grupo de pompones: coreografía y presencia escénica que enciende cada presentación.',
+      'No necesitas experiencia previa; aquí aprendes desde cero y encuentras tu lugar en la compañía.',
     ],
     image: asset('uniforme-pomponeras.svg'),
-    alt: 'Placeholder de referencia de uniforme de Pomponeras',
+    alt: 'Placeholder de referencia de uniforme del Cuerpo de Baile',
   },
   {
     id: 'madrinas',
@@ -358,12 +343,15 @@ export const LEADERS: Leader[] = [
 ];
 
 export const ALTO_MANDO_MEMBERS: AltoMandoMember[] = [
-  { id: 'am-percusion', role: 'Comandante de Percusión', name: 'Nombre por confirmar', image: asset('alto-mando-percusion.svg'), alt: 'Foto de la Comandante de Percusión' },
+  { id: 'am-cg', role: 'Comandante General', name: 'Nombre por confirmar', phrase: 'Representa a toda la formación y marca el ejemplo de disciplina, presencia y compromiso en cada presentación.', image: asset('alto-mando-comandante-general.svg'), alt: 'Placeholder de retrato del Comandante General' },
+  { id: 'am-scg', role: 'Subcomandante General', name: 'Nombre por confirmar', phrase: 'Apoya la coordinación general de la banda y sostiene el orden de la formación junto al Comandante General.', image: asset('alto-mando-subcomandante-general.svg'), alt: 'Placeholder de retrato del Subcomandante General' },
   { id: 'am-madrinas', role: 'Comandante de Madrinas', name: 'Nombre por confirmar', image: asset('alto-mando-madrinas.svg'), alt: 'Foto de la Comandante de Madrinas' },
   { id: 'am-color-guards', role: 'Comandante de Color Guards', name: 'Nombre por confirmar', image: asset('alto-mando-color-guards.svg'), alt: 'Foto de la Comandante de Color Guards' },
-  { id: 'am-vientos', role: 'Comandante de Vientos', name: 'Nombre por confirmar', image: asset('alto-mando-vientos.svg'), alt: 'Foto del Comandante de Vientos' },
-  { id: 'am-manos-libres', role: 'Comandante de Manos Libres', name: 'Nombre por confirmar', image: asset('alto-mando-manos-libres.svg'), alt: 'Foto de la Comandante de Manos Libres' },
-  { id: 'am-pomponeras', role: 'Comandante de Pomponeras', name: 'Nombre por confirmar', image: asset('alto-mando-pomponeras.svg'), alt: 'Foto de la Comandante de Pomponeras' },
+  { id: 'am-cuerpo-baile', role: 'Comandantes del Cuerpo de Baile', name: 'Nombre por confirmar', image: asset('alto-mando-cuerpo-de-baile.svg'), alt: 'Foto de las Comandantes del Cuerpo de Baile' },
+  { id: 'am-batuteras', role: 'Comandantes de Batuteras', name: 'Nombre por confirmar', image: asset('alto-mando-batuteras.svg'), alt: 'Foto de las Comandantes de Batuteras' },
+  { id: 'am-batutera-mayor', role: 'Batutera Mayor y Auxiliares', name: 'Nombre por confirmar', image: asset('alto-mando-batutera-mayor-auxiliares.svg'), alt: 'Foto de la Batutera Mayor y Auxiliares' },
+  { id: 'am-percusion', role: 'Comandante de Percusión', name: 'Nombre por confirmar', image: asset('alto-mando-percusion.svg'), alt: 'Foto de la Comandante de Percusión' },
+  { id: 'am-vientos', role: 'Jefes de Fila de los Vientos', name: 'Nombre por confirmar', image: asset('alto-mando-vientos.svg'), alt: 'Foto de los Jefes de Fila de los Vientos' },
 ];
 
 export const STORIES: Story[] = [

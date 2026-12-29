@@ -134,7 +134,7 @@ export function LeadershipSection() {
                 ) : (
                   leader.name && <p className="leader-card__name">{leader.name}</p>
                 )}
-                <p className="leader-card__phrase">{leader.phrase}</p>
+                <p className="leader-card__phrase">{isAltoMando ? (member.phrase ?? leader.phrase) : leader.phrase}</p>
               </article>
             );
           })}
