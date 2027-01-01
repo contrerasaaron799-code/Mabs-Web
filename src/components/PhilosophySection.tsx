@@ -57,25 +57,41 @@ export function PhilosophySection() {
               <ArrowLeftIcon />
             </button>
 
-            <article
-              key={pillar.id}
-              id="philosophy-slide"
-              className="philosophy-card"
-              data-pillar={pillar.id}
-              data-tapped={tapped}
-              aria-label={`Pilar ${activeIndex + 1} de ${PHILOSOPHY.length}: ${pillar.name}`}
-              onClick={() => setTapped((t) => !t)}
-            >
-              <span className="philosophy-card__index">
-                0{activeIndex + 1} / {pillar.name}
-              </span>
-              <h3 className="philosophy-card__title">{pillar.name}</h3>
-              <p className="philosophy-card__quote">“{pillar.quote}”</p>
-              <p className="philosophy-card__example">{pillar.example}</p>
-              <span className="philosophy-card__hint">
-                {activeIndex + 1} / {PHILOSOPHY.length} · Usa las flechas o ← →
-              </span>
-            </article>
+            <div className="philosophy-carousel__track">
+              {PHILOSOPHY.map((item, index) => {
+                const active = index === activeIndex;
+                const itemMedia = PHILOSOPHY_MEDIA[item.id][0];
+                return (
+                  <article
+                    key={item.id}
+                    id={active ? 'philosophy-slide' : undefined}
+                    className="philosophy-card"
+                    data-pillar={item.id}
+                    data-active={active}
+                    data-tapped={active && tapped}
+                    aria-hidden={!active}
+                    aria-label={`Pilar ${index + 1} de ${PHILOSOPHY.length}: ${item.name}`}
+                    onClick={() => active && setTapped((t) => !t)}
+                  >
+                    <span className="philosophy-card__index">
+                      0{index + 1} / {item.name}
+                    </span>
+                    <h3 className="philosophy-card__title">{item.name}</h3>
+                    <p className="philosophy-card__quote">“{item.quote}”</p>
+                    <p className="philosophy-card__example">{item.example}</p>
+                    <MediaPlaceholder
+                      className="philosophy-card__media"
+                      kind="photo"
+                      src={itemMedia.src}
+                      alt={itemMedia.alt}
+                    />
+                    <span className="philosophy-card__hint">
+                      {index + 1} / {PHILOSOPHY.length} · Usa las flechas o ← →
+                    </span>
+                  </article>
+                );
+              })}
+            </div>
 
             <button
               className="icon-btn philosophy-carousel__arrow"

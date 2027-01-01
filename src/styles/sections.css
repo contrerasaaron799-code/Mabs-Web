@@ -826,6 +826,11 @@
   border-color: var(--brand-gold);
 }
 
+/* Swipe indicator: mobile-only */
+.phase-swipe-hint {
+  display: none;
+}
+
 .phase-panel__top {
   display: flex;
   flex-wrap: wrap;
@@ -928,6 +933,13 @@
   align-self: center;
 }
 
+.philosophy-carousel__track {
+  display: flex;
+  flex: 1 1 auto;
+  height: 100%;
+  min-width: 0;
+}
+
 .philosophy-card {
   position: relative;
   display: flex;
@@ -953,6 +965,10 @@
   cursor: pointer;
 }
 
+.philosophy-carousel .philosophy-card:not([data-active='true']) {
+  display: none;
+}
+
 .philosophy-card::before {
   content: '';
   position: absolute;
@@ -961,6 +977,11 @@
   right: 0;
   height: 3px;
   background: var(--pillar-color);
+}
+
+/* Single integrated pillar image: mobile-only (shown in @media max-width: 900px) */
+.philosophy-card__media {
+  display: none;
 }
 
 .philosophy-card[data-pillar='razon'] { --pillar-color: var(--brand-navy); --pillar-tint: var(--tint-navy); }
@@ -1831,6 +1852,42 @@
   .philosophy-carousel,
   .philosophy-carousel .philosophy-card { height: auto; }
   .philosophy-card { min-height: 260px; }
+  /* All pillars share one grid cell: row height = tallest card, so every pillar has same height */
+  .philosophy-carousel__track {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .philosophy-carousel .philosophy-card,
+  .philosophy-carousel .philosophy-card:not([data-active='true']) {
+    grid-area: 1 / 1;
+    display: flex;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .philosophy-carousel .philosophy-card[data-active='true'] {
+    visibility: visible;
+    pointer-events: auto;
+  }
+  /* Mobile Filosofía: one representative image inside each pillar, no media carousel */
+  .pillar-carousel { display: none; }
+  .philosophy-card__example { margin-bottom: var(--space-4); }
+  .philosophy-card__media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    margin-top: auto;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background: var(--brand-navy);
+  }
+  .philosophy-card__hint { margin-top: 0; }
+  .philosophy-card__media img,
+  .philosophy-card__media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .philosophy-card__media .media__fallback { min-height: 0; }
   .closing-panel { grid-template-columns: 1fr; gap: var(--space-8); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .modal { grid-template-columns: 1fr; }
@@ -2015,6 +2072,63 @@
 
   .mobile-schedules strong {
     color: var(--brand-gold);
+  }
+}
+
+/* Mobile swipe for "Tu Ruta en la Banda" */
+@media (max-width: 768px) {
+  .phase-panel {
+    touch-action: pan-y;
+    transform: translateX(var(--phase-drag, 0px));
+    transition: transform var(--dur-fast) var(--ease-out),
+      border-color var(--dur-normal) var(--ease-out);
+  }
+
+  .phase-panel[data-dragging='true'] {
+    transition: none;
+  }
+
+  .phase-swipe-hint {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: var(--space-2);
+    padding: 6px 12px;
+    border: 1px solid var(--gold-hairline);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--brand-navy) 8%, var(--bg-light));
+    color: var(--brand-navy);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .phase-swipe-hint::before,
+  .phase-swipe-hint::after {
+    content: '';
+    flex: 0 0 auto;
+    width: 6px;
+    height: 6px;
+    border-top: 1.5px solid var(--brand-gold);
+    border-right: 1.5px solid var(--brand-gold);
+    transform: rotate(45deg);
+  }
+
+  .phase-swipe-hint::after {
+    transform: rotate(225deg);
+  }
+
+  @keyframes phase-panel-in {
+    from { opacity: 0; transform: translateX(10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .phase-panel__body {
+    animation: phase-panel-in var(--dur-normal) var(--ease-out) both;
   }
 }
 

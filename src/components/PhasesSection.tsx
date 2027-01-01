@@ -1,4 +1,4 @@
-import { useRef, type KeyboardEvent } from 'react';
+import { useRef, useState, type CSSProperties, type KeyboardEvent, type TouchEvent } from 'react';
 import { useBand } from '../context/BandContext';
 import { PHASES, type PhaseId } from '../data/content';
 import { CalendarIcon } from './Icons';
@@ -6,6 +6,7 @@ import { MediaPlaceholder } from './MediaPlaceholder';
 import { SectionHead } from './SectionHead';
 
 const PHASE_ORDER: PhaseId[] = ['school', 'official'];
+const SWIPE_THRESHOLD = 50;
 
 export function PhasesSection() {
   const { activePhase, setActivePhase } = useBand();
@@ -13,6 +14,48 @@ export function PhasesSection() {
     school: null,
     official: null,
   });
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const [dragOffset, setDragOffset] = useState(0);
+
+  const isMobile = () =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches;
+
+  const onPanelTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    if (!isMobile() || event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    touchStart.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const onPanelTouchMove = (event: TouchEvent<HTMLDivElement>) => {
+    const start = touchStart.current;
+    if (!start || event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dy) > Math.abs(dx)) {
+      touchStart.current = null;
+      setDragOffset(0);
+      return;
+    }
+    setDragOffset(Math.max(-24, Math.min(24, dx * 0.3)));
+  };
+
+  const onPanelTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    setDragOffset(0);
+    if (!start || event.changedTouches.length !== 1) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < SWIPE_THRESHOLD || Math.abs(dx) <= Math.abs(dy)) return;
+    const currentIndex = PHASE_ORDER.indexOf(activePhase);
+    const next =
+      PHASE_ORDER[
+        (currentIndex + (dx < 0 ? 1 : -1) + PHASE_ORDER.length) % PHASE_ORDER.length
+      ];
+    setActivePhase(next);
+  };
 
   const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, current: PhaseId) => {
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
@@ -66,11 +109,24 @@ export function PhasesSection() {
           id={`panel-${phase.id}`}
           className="phase-panel"
           data-phase={phase.id}
+          data-dragging={dragOffset !== 0}
           role="tabpanel"
           aria-labelledby={`tab-${phase.id}`}
           tabIndex={0}
+          style={{ '--phase-drag': `${dragOffset}px` } as CSSProperties}
+          onTouchStart={onPanelTouchStart}
+          onTouchMove={onPanelTouchMove}
+          onTouchEnd={onPanelTouchEnd}
+          onTouchCancel={() => {
+            touchStart.current = null;
+            setDragOffset(0);
+          }}
         >
-          <div>
+          <span className="phase-swipe-hint" aria-hidden="true">
+            Desliza para ver el próximo paso
+          </span>
+
+          <div className="phase-panel__body" key={phase.id}>
             <div className="phase-panel__top">
               <span className="phase-schedule">
                 <CalendarIcon width={16} height={16} />
