@@ -61,9 +61,6 @@ export function Footer() {
                 );
               })}
             </div>
-            <p className="footer-list" style={{ marginTop: 16 }}>
-              Edita las URLs reales en <code>src/data/content.ts</code>.
-            </p>
           </div>
         </div>
 
