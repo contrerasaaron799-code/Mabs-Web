@@ -1357,34 +1357,6 @@
   margin-bottom: 0;
 }
 
-.stories-status {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-dark-secondary);
-}
-
-.stories-status button {
-  min-height: 44px;
-  padding: 8px 14px;
-  background: transparent;
-  border: 1px solid var(--gold-hairline);
-  border-radius: var(--radius-card);
-  color: var(--brand-gold);
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.stories-status button:hover {
-  background: color-mix(in srgb, var(--brand-gold) 14%, transparent);
-}
-
 .stories-rail {
   display: flex;
   gap: var(--space-4);
@@ -2066,8 +2038,6 @@
   .philosophy-card__hint,
   .closing-action__label,
   .footer-heading,
-  .stories-status,
-  .stories-status button,
   .footer-bottom,
   .hero__scroll,
   .media-tag,

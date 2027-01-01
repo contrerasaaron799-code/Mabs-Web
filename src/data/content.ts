@@ -125,9 +125,9 @@ export const BRAND = {
 };
 
 /** Número oficial de WhatsApp en formato internacional (ej: 584241234567). */
-export const WHATSAPP_NUMBER = '584240000000';
-/** Enlace real del Canal de WhatsApp de la banda (edita aquí). */
-export const WHATSAPP_CHANNEL_URL = 'https://whatsapp.com/channel/REEMPLAZAR_CANAL_MABS';
+export const WHATSAPP_NUMBER = '584247805764';
+/** Enlace real del Canal de WhatsApp de la banda. */
+export const WHATSAPP_CHANNEL_URL = 'https://whatsapp.com/channel/0029VbBioLo002T5jlXzm12m';
 
 export const NAV_LINKS = [
   { href: '#roles', label: 'Roles' },
@@ -449,6 +449,6 @@ export const STORIES: Story[] = [
 
 export const SOCIAL_LINKS = [
   { name: 'Canal de WhatsApp', href: WHATSAPP_CHANNEL_URL, icon: 'whatsapp' as const },
-  { name: 'Instagram', href: 'https://instagram.com/REEMPLAZAR_INSTAGRAM_MABS', icon: 'instagram' as const },
-  { name: 'TikTok', href: 'https://tiktok.com/@REEMPLAZAR_TIKTOK_MABS', icon: 'tiktok' as const },
+  { name: 'Instagram', href: 'https://www.instagram.com/bandashowmaux.merida?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw==', icon: 'instagram' as const },
+  { name: 'TikTok', href: 'https://www.tiktok.com/@mabs.ve?is_from_webapp=1&sender_device=pc', icon: 'tiktok' as const },
 ];

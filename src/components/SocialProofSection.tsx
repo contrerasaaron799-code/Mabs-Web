@@ -127,12 +127,6 @@ export function SocialProofSection() {
             id="comunidad-title"
             intro="Miércoles de formación, jueves de gala y desfiles que se recuerdan. Toca una historia para abrir la vista previa."
           />
-          <div className="stories-status">
-            <span>{seen.length} de {STORIES.length} vistas</span>
-            <button type="button" onClick={() => setSeen([])}>
-              Reiniciar bordes
-            </button>
-          </div>
         </div>
 
         <div className="stories-rail" aria-label="Historias y reels de la banda">

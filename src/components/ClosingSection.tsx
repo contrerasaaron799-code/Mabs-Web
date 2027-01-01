@@ -92,10 +92,6 @@ export function ClosingSection() {
               <WhatsAppIcon width={22} height={22} />
               Escribirnos por WhatsApp
             </a>
-            <p className="closing-sub">
-              Reemplaza el número de ejemplo en <code>src/data/content.ts</code> antes de
-              publicar.
-            </p>
           </div>
         </div>
       </div>
