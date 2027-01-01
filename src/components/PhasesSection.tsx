@@ -80,6 +80,24 @@ export function PhasesSection() {
           intro="Todos empiezan en la Escuela de Formación. Cuando el ritmo ya te pertenece, das el salto a la Banda Show Oficial."
         />
 
+        <div
+          className="phase-mobile-title"
+          data-active-phase={activePhase}
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          {PHASE_ORDER.map((id) => (
+            <span
+              key={id}
+              className="phase-mobile-title__text"
+              data-active={activePhase === id}
+              aria-hidden={activePhase !== id}
+            >
+              {PHASES[id].name}
+            </span>
+          ))}
+        </div>
+
         <div className="phase-switch" role="tablist" aria-label="Fases de la banda">
           <div className="phase-switch__inner">
             {PHASE_ORDER.map((id) => (

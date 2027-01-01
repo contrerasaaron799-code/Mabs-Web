@@ -1,4 +1,4 @@
-import { useEffect, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react';
 import { PHILOSOPHY, PHILOSOPHY_MEDIA } from '../data/content';
 import { ArrowLeftIcon, ArrowRightIcon } from './Icons';
 import { MediaPlaceholder } from './MediaPlaceholder';
@@ -8,6 +8,7 @@ export function PhilosophySection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [slide, setSlide] = useState(0);
   const [tapped, setTapped] = useState(false);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   const pillar = PHILOSOPHY[activeIndex];
   const items = PHILOSOPHY_MEDIA[pillar.id];
@@ -26,6 +27,27 @@ export function PhilosophySection() {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     goPillar(event.key === 'ArrowRight' ? 1 : -1);
+  };
+
+  const onTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    if (
+      typeof window === 'undefined' ||
+      !window.matchMedia('(max-width: 900px)').matches ||
+      event.touches.length !== 1
+    ) return;
+    const touch = event.touches[0];
+    touchStart.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const onTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || event.changedTouches.length !== 1) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < 50 || Math.abs(dx) <= Math.abs(dy)) return;
+    goPillar(dx < 0 ? 1 : -1);
   };
 
   return (
@@ -47,6 +69,9 @@ export function PhilosophySection() {
             aria-label="Pilares de la Filosofía Salesiana"
             tabIndex={0}
             onKeyDown={onCarouselKeyDown}
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
+            onTouchCancel={() => { touchStart.current = null; }}
           >
             <button
               className="icon-btn philosophy-carousel__arrow"
@@ -86,7 +111,9 @@ export function PhilosophySection() {
                       alt={itemMedia.alt}
                     />
                     <span className="philosophy-card__hint">
-                      {index + 1} / {PHILOSOPHY.length} · Usa las flechas o ← →
+                      {index + 1} / {PHILOSOPHY.length} ·{' '}
+                      <span className="philosophy-card__hint-desktop">Usa las flechas o ← →</span>
+                      <span className="philosophy-card__hint-mobile">desliza a izquierda o derecha</span>
                     </span>
                   </article>
                 );

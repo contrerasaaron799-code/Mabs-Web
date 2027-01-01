@@ -15,7 +15,7 @@ interface MediaPlaceholderProps {
 const KIND_LABEL: Record<MediaKind, string> = {
   video: 'Video · placeholder',
   photo: 'Foto · placeholder',
-  uniform: 'Uniforme · referencia',
+  uniform: 'Uniforme',
   portrait: 'Retrato · placeholder',
   reel: 'Reel · placeholder',
   gala: 'Gala · placeholder',

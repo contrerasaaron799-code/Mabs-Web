@@ -826,7 +826,8 @@
   border-color: var(--brand-gold);
 }
 
-/* Swipe indicator: mobile-only */
+/* Mobile-only phase title and swipe indicator */
+.phase-mobile-title,
 .phase-swipe-hint {
   display: none;
 }
@@ -1040,6 +1041,8 @@
   text-transform: uppercase;
   color: var(--pillar-color);
 }
+
+.philosophy-card__hint-mobile { display: none; }
 
 /* Philosophy media carousel */
 .pillar-carousel {
@@ -1851,11 +1854,18 @@
   .philosophy-grid { grid-template-columns: 1fr; }
   .philosophy-carousel,
   .philosophy-carousel .philosophy-card { height: auto; }
+  .philosophy-carousel { gap: 0; }
+  .philosophy-carousel__arrow { display: none; }
   .philosophy-card { min-height: 260px; }
+  .philosophy-card__hint-desktop { display: none; }
+  .philosophy-card__hint-mobile { display: inline; }
   /* All pillars share one grid cell: row height = tallest card, so every pillar has same height */
   .philosophy-carousel__track {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    margin-inline: auto;
+    touch-action: pan-y;
   }
   .philosophy-carousel .philosophy-card,
   .philosophy-carousel .philosophy-card:not([data-active='true']) {
@@ -1888,6 +1898,20 @@
     object-fit: cover;
   }
   .philosophy-card__media .media__fallback { min-height: 0; }
+
+  @keyframes philosophy-pillar-in {
+    from { opacity: 0; transform: translateX(12px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .philosophy-card[data-active='true'] .philosophy-card__media {
+    animation: philosophy-pillar-in var(--dur-normal) var(--ease-out) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .philosophy-card[data-active='true'] .philosophy-card__media { animation: none; }
+  }
+
   .closing-panel { grid-template-columns: 1fr; gap: var(--space-8); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .modal { grid-template-columns: 1fr; }
@@ -2077,6 +2101,41 @@
 
 /* Mobile swipe for "Tu Ruta en la Banda" */
 @media (max-width: 768px) {
+  .phase-switch { display: none; }
+
+  .phase-mobile-title {
+    display: grid;
+    place-items: center;
+    margin-bottom: var(--space-4);
+    overflow: hidden;
+  }
+
+  .phase-mobile-title__text {
+    grid-area: 1 / 1;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 4.8vw, 1.35rem);
+    font-weight: 900;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--brand-navy);
+    opacity: 0;
+    transform: translateX(14px);
+    transition: opacity var(--dur-normal) var(--ease-out),
+      transform var(--dur-normal) var(--ease-out);
+    pointer-events: none;
+  }
+
+  .phase-mobile-title[data-active-phase='school'] .phase-mobile-title__text[data-active='true'],
+  .phase-mobile-title[data-active-phase='official'] .phase-mobile-title__text[data-active='true'] {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .phase-mobile-title[data-active-phase='official'] .phase-mobile-title__text[data-active='false'] {
+    transform: translateX(-14px);
+  }
+
   .phase-panel {
     touch-action: pan-y;
     transform: translateX(var(--phase-drag, 0px));
@@ -2129,6 +2188,63 @@
 
   .phase-panel__body {
     animation: phase-panel-in var(--dur-normal) var(--ease-out) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .phase-mobile-title__text {
+      transition: none;
+      transform: none;
+    }
+    .phase-panel__body {
+      animation: none;
+    }
+  }
+}
+
+/* Mobile Liderazgo: centered header/chips, swipe instead of arrows */
+@media (max-width: 768px) {
+  #liderazgo .section-head {
+    justify-items: center;
+    text-align: center;
+  }
+
+  #liderazgo .section-index {
+    width: fit-content;
+    margin-inline: auto;
+    padding: 6px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--brand-navy);
+  }
+
+  #liderazgo .section-title,
+  #liderazgo .section-intro {
+    margin-inline: auto;
+  }
+
+  #liderazgo .leader-toolbar {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #liderazgo .leader-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  #liderazgo .leader-arrows {
+    display: none;
+  }
+
+  #liderazgo .leader-rail {
+    touch-action: pan-y;
+    padding-inline: max(7.5%, calc((100% - 420px) / 2));
+  }
+
+  #liderazgo .leader-card {
+    flex-basis: 100%;
+    max-width: 420px;
   }
 }
 

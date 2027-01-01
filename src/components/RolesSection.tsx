@@ -140,7 +140,6 @@ function RoleCard({ role }: { role: Role }) {
             kind={role.group === 'uniform' ? 'uniform' : 'photo'}
             src={role.image}
             alt=""
-            label={role.group === 'uniform' ? 'Uniforme · referencia' : undefined}
           />
           {(role.group === 'uniform' || role.group === 'guard') && (
             <span className="role-card__badge" aria-hidden="true">

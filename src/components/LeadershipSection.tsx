@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react';
 import { ALTO_MANDO_MEMBERS, LEADERS } from '../data/content';
 import { ArrowLeftIcon, ArrowRightIcon } from './Icons';
 import { MediaPlaceholder } from './MediaPlaceholder';
@@ -9,6 +9,7 @@ export function LeadershipSection() {
   const [altoMando, setAltoMando] = useState(0);
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
   const hasInteracted = useRef(false);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   const goTo = (index: number) => {
     const next = (index + LEADERS.length) % LEADERS.length;
@@ -36,6 +37,40 @@ export function LeadershipSection() {
   const goAltoMando = (dir: -1 | 1) =>
     setAltoMando((i) => (i + dir + ALTO_MANDO_MEMBERS.length) % ALTO_MANDO_MEMBERS.length);
   const member = ALTO_MANDO_MEMBERS[altoMando];
+
+  const onRailTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    if (
+      typeof window === 'undefined' ||
+      !window.matchMedia('(max-width: 768px)').matches ||
+      event.touches.length !== 1
+    ) return;
+    const touch = event.touches[0];
+    touchStart.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const onRailTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || event.changedTouches.length !== 1) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < 50 || Math.abs(dx) <= Math.abs(dy)) return;
+    const dir: -1 | 1 = dx < 0 ? 1 : -1;
+    if (LEADERS[active].id === 'am') {
+      const atEdge = dir === 1
+        ? altoMando === ALTO_MANDO_MEMBERS.length - 1
+        : altoMando === 0;
+      if (!atEdge) {
+        goAltoMando(dir);
+        return;
+      }
+      setAltoMando(dir === 1 ? 0 : ALTO_MANDO_MEMBERS.length - 1);
+    } else {
+      setAltoMando(0);
+    }
+    goTo(active + dir);
+  };
 
   return (
     <section id="liderazgo" className="section section-light" aria-labelledby="liderazgo-title">
@@ -73,7 +108,13 @@ export function LeadershipSection() {
           </div>
         </div>
 
-        <div className="leader-rail" aria-label="Carrusel de liderazgo">
+        <div
+          className="leader-rail"
+          aria-label="Carrusel de liderazgo"
+          onTouchStart={onRailTouchStart}
+          onTouchEnd={onRailTouchEnd}
+          onTouchCancel={() => { touchStart.current = null; }}
+        >
           {LEADERS.map((leader, index) => {
             const isAltoMando = leader.id === 'am';
             return (
